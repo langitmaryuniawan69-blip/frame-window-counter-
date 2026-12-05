@@ -1,0 +1,52 @@
+name: Build Geode Android mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android64:
+    name: Build Android ARM64 (.geode)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Run frame-window scanner unit tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror tests/boundary_scanner_test.cpp -o boundary-scanner-test
+          ./boundary-scanner-test
+
+      # This action provisions the Geode CLI, the SDK version declared in
+      # mod.json, Android64 Geode binaries, and an Android NDK toolchain.
+      # These are build tools on the runner, not files inside the .geode mod.
+      - name: Install toolchains and compile Android64 mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: Android64
+          android-min-sdk: 23
+          build-config: Release
+
+      - name: Verify a .geode package was produced
+        shell: bash
+        run: |
+          echo "Build output: ${{ steps.build.outputs.build-output }}"
+          find "${{ steps.build.outputs.build-output }}" -maxdepth 1 -type f -name '*.geode' -print
+          test -n "$(find "${{ steps.build.outputs.build-output }}" -maxdepth 1 -type f -name '*.geode' -print -quit)"
+
+      - name: Upload installable Geode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: frame-window-counter-android64
+          path: ${{ steps.build.outputs.build-output }}/*.geode
+          if-no-files-found: error

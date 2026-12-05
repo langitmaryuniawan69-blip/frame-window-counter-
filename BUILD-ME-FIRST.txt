@@ -1,0 +1,66 @@
+FRAME WINDOW COUNTER — EASY ANDROID BUILD
+===========================================
+
+This project is prepared to build an Android ARM64 .geode package using
+GitHub Actions. You do NOT need to install the Geode SDK or Android NDK
+on your phone. GitHub's build runner downloads the build tools.
+
+PHONE-ONLY BUILD STEPS
+----------------------
+
+1. In Chrome, sign in to https://github.com
+2. Create a NEW repository. Give it a name such as:
+      frame-window-counter
+   Set it to Public. You can leave "Add a README" unchecked.
+3. Open this ZIP on your phone and extract it.
+4. Open your new empty GitHub repository.
+5. Tap "Add file" -> "Upload files".
+6. Select ALL the extracted project files and folders, including the
+   hidden .github folder. Upload the CONTENTS of this ZIP, not the ZIP
+   file itself. Commit the upload to the main branch.
+7. Open the repository's "Actions" tab.
+8. Select "Build Geode Android mod" on the left.
+9. Tap "Run workflow" -> "Run workflow".
+10. Wait for the run to finish. A green check means the build job succeeded.
+11. Open the successful run, scroll to "Artifacts", and download
+    "frame-window-counter-android64".
+12. Extract the downloaded artifact ZIP. It contains the .geode file.
+13. Install that .geode file using Geode's in-game mod installer or place
+    it in the Geode mods folder if your Android setup permits file access.
+
+OPTIONAL: USE GITHUB CODESPACES TO EXTRACT THE PROJECT ZIP
+----------------------------------------------------------
+
+If uploading all extracted files from your phone is awkward:
+- Upload this source ZIP to your repository first.
+- Open the repository's Code -> Codespaces -> Create codespace.
+- In the Codespaces terminal, run (replace the filename if needed):
+
+    unzip -o frame-window-counter-easy-build.zip
+    git add -A
+    git commit -m "Add Frame Window Counter source"
+    git push
+
+Then use Actions steps 7–11 above.
+
+TROUBLESHOOTING
+---------------
+
+- If Actions is missing, make sure the repository contains:
+    .github/workflows/build-android.yml
+- If the workflow fails, open the failed run and expand the red step.
+  Copy the error log and share it; do not install an artifact from a failed run.
+- A successful build is not the same as in-game verification. The mod still
+  needs to be tested on the target Geometry Dash + Geode installation.
+- This package targets Android ARM64 and Geometry Dash 2.2091 with Geode
+  SDK v6.0.0. It is not a universal Android32 build.
+
+WHAT THE AUTOMATION DOES
+------------------------
+
+The included GitHub Actions workflow runs the scanner unit test, sets up the
+Geode build environment, compiles the Android64 target, checks that a .geode
+file exists, and uploads that file as a downloadable artifact.
+
+The SDK and NDK are build tools on GitHub's runner; they are not bundled into
+the .geode mod itself.
