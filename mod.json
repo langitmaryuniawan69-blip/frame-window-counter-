@@ -1,0 +1,12 @@
+
+{
+  "geode": "v6.0.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "id": "frame-window-counter",
+  "name": "Frame Window Counter",
+  "version": "v1.0.0",
+  "developer": "Thecaten",
+  "description": "Frame and window counter for Geometry Dash."
+}
