@@ -1,1 +1,39 @@
 
+name: Build Geode Android mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-android64:
+    name: Build Android ARM64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Run scanner tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror tests/boundary_scanner_test.cpp -o boundary-scanner-test
+          ./boundary-scanner-test
+
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          target: Android64
+          android-min-sdk: 23
+          build-config: Release
+
+      - name: Upload Geode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: frame-window-counter-android64
+          path: build/**/*.geode
+          if-no-files-found: error
+
