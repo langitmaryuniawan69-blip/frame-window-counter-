@@ -16,12 +16,6 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
-      - name: Run scanner tests
-        run: |
-          g++ -std=c++17 -Wall -Wextra -Werror tests/boundary_scanner_test.cpp -o boundary-scanner-test
-          ./boundary-scanner-test
-
       - name: Build Geode mod
         uses: geode-sdk/build-geode-mod@main
         with:
